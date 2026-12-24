@@ -9,12 +9,14 @@ services:
       DISK_MINIMUM: "1G"
       AUDIO: "Y"
       VM: "N"
-      GPU: "Y"
       USERNAME: "What"
       PASSWORD: "What"
+      ARGUMENTS: "-device vfio-pci,host=01:00.0,multifunction=on -device vfio-pci,host=01:00.1"
     devices:
       - /dev/kvm
       - /dev/net/tun
+      - /dev/vfio/vfio
+      - /dev/vfio/1
     cap_add:
       - NET_ADMIN
     ports:
@@ -25,3 +27,5 @@ services:
       - ./windows:/storage
     restart: on-failure
     stop_grace_period: 2m
+    ulimits:
+      memlock: -1
